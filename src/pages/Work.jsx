@@ -127,11 +127,14 @@ const Work = () => {
           className="grid w-full grid-cols-1 gap-6 mx-auto md:grid-cols-5"
         >
           {projects.map((project, index) => {
+            // Odd count: the first project spans the full row, the rest go in pairs.
+            // Even count: every project is paired with another.
+            const hasFeatured = projects.length % 2 !== 0;
             let spanClass;
-            if (index === 0) {
+            if (hasFeatured && index === 0) {
               spanClass = "md:col-span-5";
             } else {
-              const adj = index - 1;
+              const adj = hasFeatured ? index - 1 : index;
               const rowIndex = Math.floor(adj / 2);
               const posInRow = adj % 2;
               if (rowIndex % 2 === 0) {
