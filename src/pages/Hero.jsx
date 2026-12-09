@@ -1,7 +1,6 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownIcon } from "@heroicons/react/24/outline";
 
 const AnimatedRole = ({ roles }) => {
   const activeRef = useRef(0);
@@ -72,7 +71,7 @@ const ALL_ICONS = [
   "/img/icons/supabase.svg",
 ];
 
-const ScatteredIcons = ({ textRefs, scrollRef }) => {
+const ScatteredIcons = ({ textRefs }) => {
   const containerRef = useRef(null);
   const iconsRef = useRef([]);
 
@@ -93,8 +92,7 @@ const ScatteredIcons = ({ textRefs, scrollRef }) => {
       const iconSize = isMobile ? 36 : Math.min(70, Math.max(40, width * 0.05));
       const sidePad = iconSize;
       let topPad = iconSize;
-      // Extra clearance at bottom to avoid the "Scroll for more" label
-      let bottomPad = isMobile ? 100 : iconSize;
+      const bottomPad = iconSize;
       const positions = [];
 
       // On mobile the title is stacked and spans full width — widen exclusion zone
@@ -105,7 +103,7 @@ const ScatteredIcons = ({ textRefs, scrollRef }) => {
       let zy2 = isMobile ? height * 0.74 : height * 0.68;
 
       // On mobile, measure the real text block so the strips fill all the free
-      // space between navbar / text / "Scroll for more" instead of fixed percentages
+      // space between navbar / text / bottom edge instead of fixed percentages
       const textEls = textRefs?.map((r) => r.current).filter(Boolean) ?? [];
       if (isMobile && textEls.length) {
         const cRect = container.getBoundingClientRect();
@@ -115,10 +113,6 @@ const ScatteredIcons = ({ textRefs, scrollRef }) => {
         zy1 = Math.min(...rects.map((r) => r.top)) - cRect.top - gap;
         zy2 = Math.max(...rects.map((r) => r.bottom)) - cRect.top + gap;
         topPad = 80; // fixed navbar height + small margin
-        const scrollEl = scrollRef?.current;
-        if (scrollEl) {
-          bottomPad = cRect.bottom - scrollEl.getBoundingClientRect().top + 16;
-        }
       }
 
       const inCenter = (cx, cy) =>
@@ -226,7 +220,6 @@ const ScatteredIcons = ({ textRefs, scrollRef }) => {
 const Hero = () => {
   const heroTitleRef = useRef(null);
   const heroRolesRef = useRef(null);
-  const heroScrollRef = useRef(null);
   const roles = [
     "Curious Traveler",
     "Vintage Lover",
@@ -239,10 +232,9 @@ const Hero = () => {
   useEffect(() => {
     const titleEl = heroTitleRef.current;
     const rolesEl = heroRolesRef.current;
-    const scrollEl = heroScrollRef.current;
-    if (!titleEl || !rolesEl || !scrollEl) return;
+    if (!titleEl || !rolesEl) return;
 
-    gsap.set([Array.from(titleEl.children), rolesEl, scrollEl], {
+    gsap.set([Array.from(titleEl.children), rolesEl], {
       opacity: 0,
     });
 
@@ -259,8 +251,7 @@ const Hero = () => {
           rolesEl,
           { y: 0, opacity: 1, duration: 0.7, startAt: { y: 20 } },
           "-=0.4",
-        )
-        .to(scrollEl, { opacity: 1, duration: 0.6 }, "-=0.3");
+        );
     };
 
     window.addEventListener("site-ready", run, { once: true });
@@ -274,7 +265,6 @@ const Hero = () => {
     >
       <ScatteredIcons
         textRefs={[heroTitleRef, heroRolesRef]}
-        scrollRef={heroScrollRef}
       />
       <h1
         ref={heroTitleRef}
@@ -295,14 +285,6 @@ const Hero = () => {
         <span className="opacity-60">and also</span>
         <AnimatedRole roles={roles} />
       </div>
-
-      <p
-        ref={heroScrollRef}
-        className="absolute z-10 flex items-center gap-2 font-sans text-base font-light text-white -translate-x-1/2 bottom-10 left-1/2 mix-blend-difference"
-      >
-        Scroll for more
-        <ArrowDownIcon className="w-[1.1em] h-[1.1em]" aria-hidden="true" />
-      </p>
     </section>
   );
 };
