@@ -9,10 +9,13 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+  background-color: var(--color-white);
 }
 
 body {
   overflow-x: hidden;
+  background-color: var(--color-white);
 }
 
 body,
