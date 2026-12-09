@@ -51,11 +51,13 @@
     "title": "Quiz Royale",
     "year": "2024",
     "image": "/img/work/quiz-royale/quiz-royale.svg",
-    "description": "Online educational video game with multiple-choice quizzes in RPG style on a website.",
-    "longDescription": "A quiz game with a retro RPG feel. Students answer multiple-choice questions to earn XP and level up, with health bars, animated battle transitions, and category-based progression. Kept lightweight with Alpine.js (no heavy framework) to run fast even on school computers.",
+    "description": "A browser quiz game styled as a retro RPG boss battle, with 24 topics to choose from.",
+    "longDescription": "A multiple-choice quiz turned into a retro RPG boss fight. Pick one of 24 topics, from cinema and maths to mythology and web design, and face a boss with 30 HP: every correct answer lands a hit, every wrong one costs you one of your 10 hearts. Questions and answers are shuffled every game, drawn from 720 questions stored as local JSON. Pixel-art sprites, sound effects and music, with GSAP for page transitions, idle animations and damage flashes. Kept lightweight with Alpine.js instead of a heavy framework.",
     "programs": [
       "HTML",
+      "Vite",
       "Tailwind CSS",
+      "Javascript",
       "Alpine.js",
       "GSAP"
     ],
@@ -74,13 +76,14 @@
     "year": "2026",
     "image": "/img/work/champagne-league/champagne-league.svg",
     "description": "Development of the brand identity and website for a futsal tournament.",
-    "longDescription": "Brand identity and website for a futsal tournament, built from scratch. Logo, colors, typography; then the full site: standings, match results, fixtures, and team pages. The visual direction mixes the refined look of champagne branding with the energy of competitive sport.",
+    "longDescription": "Brand identity and website for a 12-hour amateur futsal tournament with 32 teams, built from scratch. Logo, colors and typography first, then a one-page site that presents the event: format, prizes, add-on packages, partners, what happens on the day, team registration, the story of past editions, the kits and contacts. Scroll-driven animations and pinned sections are made with GSAP ScrollTrigger and Lenis smooth scrolling, and the hero lets visitors add the event straight to their calendar.",
     "programs": [
       "React",
       "Vite",
       "Tailwind CSS",
       "Javascript",
-      "GSAP"
+      "GSAP",
+      "Lenis"
     ],
     "website": "https://champagneleague.it",
     "github": "https://github.com/davidecondoluci/champagne-league",
@@ -99,15 +102,16 @@
     "year": "2024",
     "image": "/img/work/filmflix/filmflix.svg",
     "description": "An application that allows you to search for your favorite movies and discover information about them.",
-    "longDescription": "A movie search app with a personal library. You can look up any film and get all the info: cast, ratings, synopsis, trailer. With a free account you can save films to a watchlist and rate them. Auth and data storage are handled with Firebase.",
+    "longDescription": "A movie search app built on the TMDB API. The home shows the week's trending films and a live search; each film opens a detail view with synopsis, rating, runtime, genres, director, cast, trailer and similar titles. With a free account you can save films to your wishlist, mark them as watched, and filter or sort the list. Sign-in, password reset and the per-user wishlist are handled with Firebase Auth and Firestore.",
     "programs": [
       "React",
       "Vite",
       "Tailwind CSS",
       "Javascript",
+      "React Router",
       "Framer Motion",
       "Firebase",
-      "Web API"
+      "TMDB API"
     ],
     "website": "https://filmflix.davidecondoluci.com/",
     "github": "https://github.com/davidecondoluci/filmflix",
