@@ -124,19 +124,21 @@
     "title": "Pokédex",
     "year": "2025",
     "image": "/img/work/pokedex/pokedex.svg",
-    "description": "A web application that allows users to search and explore information about Pokémon from the Pokédex of Kanto.",
-    "longDescription": "A Pokédex for the original 151 Pokémon. Browse the full list, filter by type, or search by name and number. Each page shows stats, the evolution chain, type matchups, and moves. All data is fetched live from the PokéAPI.",
+    "description": "A Pokédex for the 151 Pokémon of Kanto, designed to look like the handheld device from the games.",
+    "longDescription": "A Pokédex for the original 151 Pokémon, styled like the classic handheld device. Browse the list, filter by type or search by name and number: the selected Pokémon appears on the main screen with its official artwork, Pokédex entry, height, weight and base stats. You can move through the list with the D-pad or the arrow keys and play each Pokémon's cry. Details, entries and cries are fetched live from the PokéAPI.",
     "programs": [
       "HTML",
       "Tailwind CSS",
       "Javascript",
-      "Web API"
+      "PokéAPI"
     ],
     "website": "https://pokedex.davidecondoluci.com/",
     "github": "https://github.com/davidecondoluci/pokedex",
     "gallery": [
       "/img/work/pokedex/pokedex-all.webp",
-      "/img/work/pokedex/pokedex-type.webp"
+      "/img/work/pokedex/pokedex-type.webp",
+      "/img/work/pokedex/pokedex-search.webp",
+      "/img/work/pokedex/pokedex-mew.webp"
     ]
   }
 ]
