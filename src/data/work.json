@@ -23,6 +23,30 @@
     ]
   },
   {
+    "id": "petit",
+    "title": "Petit",
+    "year": "2026",
+    "image": "/img/work/petit/petit.svg",
+    "description": "A mobile app to keep your dog healthy, with activities, nutrition tips and a profile to track its wellbeing.",
+    "longDescription": "A cross-platform app for dog owners, built with Expo and React Native for iOS, Android and the web. After a short onboarding you sign up and create a profile for each of your dogs, with photo, breed, birth date, sex, weight and height, and you can switch between them, edit or remove them at any time. The home shows daily stats and quick actions, the Discover and Nutrition sections collect activities, expert tips and diet advice, and a Premium section presents the subscription plans. Accounts and dog profiles are stored with Firebase Auth and Firestore.",
+    "programs": [
+      "React Native",
+      "Expo",
+      "Expo Router",
+      "TypeScript",
+      "NativeWind",
+      "Firebase"
+    ],
+    "website": "https://petit-app.expo.app",
+    "github": "https://github.com/davidecondoluci/petit-app",
+    "gallery": [
+      "/img/work/petit/petit-onboarding.webp",
+      "/img/work/petit/petit-scopri.webp",
+      "/img/work/petit/petit-setup.webp",
+      "/img/work/petit/petit-account.webp"
+    ]
+  },
+  {
     "id": "quizRoyale",
     "title": "Quiz Royale",
     "year": "2024",
